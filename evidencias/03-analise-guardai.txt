@@ -1,0 +1,11 @@
+Analise do GuardAI — exemplos/app_vulneravel.py (formato fixo da skill)
+
+Contexto: login de laboratorio, banco SQLite em memoria, dados ficticios.
+Falha: SQL Injection — consulta montada concatenando a entrada do usuario.
+Referencias: OWASP Top 10 (Injection); MITRE ATT&CK T1190 (Exploit Public-Facing Application).
+Triade CID ameacada: confidencialidade e integridade dos dados de usuarios.
+Impacto: acesso sem senha valida e possivel leitura/alteracao de dados.
+Probabilidade: alta — tecnica conhecida e automatizavel, sem exigir autenticacao.
+Severidade: ALTA (seria CRITICA com dados reais em producao).
+Correcao: consulta parametrizada (exemplos/app_corrigido.py) + privilegio minimo no banco + hash forte para senhas.
+Validacao: injecao retornava True no app vulneravel e passou a False no corrigido; login legitimo seguiu True.

@@ -1,0 +1,4 @@
+$ python3 exemplos/app_corrigido.py
+Login legitimo (admin/senha correta): True
+Login com senha errada: False
+Tentativa de injecao no campo nome: False
